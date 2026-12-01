@@ -200,7 +200,9 @@ const consultation = new Date().toLocaleDateString(t(lang).locale, { day: 'numer
       copie.querySelectorAll('[data-footnote-backref]').forEach((r) => r.remove());
       bulle.innerHTML = copie.innerHTML;
       const r = appel.getBoundingClientRect();
-      const largeur = Math.min(352, window.innerWidth * 0.86);
+      // Largeur réelle de la bulle (elle dépend de la taille du texte et de l'écran)
+      bulle.style.left = '0px';
+      const largeur = bulle.offsetWidth;
       const gauche = Math.min(Math.max(12, r.left + window.scrollX - largeur / 2), window.scrollX + window.innerWidth - largeur - 12);
       bulle.style.left = `${gauche}px`;
       bulle.style.top = `${r.bottom + window.scrollY + 10}px`;

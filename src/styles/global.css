@@ -128,6 +128,21 @@ html {
   scroll-snap-type: y proximity;
 }
 
+/* Très petits téléphones (moins de 360 px) : 16 px suffisent, tout respire davantage */
+@media (max-width: 22.49rem) {
+  html {
+    font-size: 100%;
+  }
+}
+
+/* Très grands écrans (au-delà de 1920 px) : toute la mise en page grandit avec la fenêtre
+   (18 px à 1920 px, 24 px à 2560 px…) au lieu de rester un timbre-poste au milieu */
+@media (min-width: 120.01rem) {
+  html {
+    font-size: max(112.5%, 0.9375vw);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -315,6 +330,19 @@ a:hover {
 
   .ecran {
     padding-bottom: clamp(2.5rem, 6vh, 4rem);
+  }
+}
+
+/* Téléphones à l'horizontale et fenêtres peu hautes : l'en-tête est resserré (voir Base.astro),
+   les écrans rendent la hauteur gagnée au contenu */
+@media (max-height: 32rem) and (orientation: landscape) {
+  .ecran {
+    padding-top: 4.5rem;
+  }
+
+  .numero-filigrane {
+    top: 2.5rem;
+    font-size: clamp(7rem, 40vh, 12rem);
   }
 }
 

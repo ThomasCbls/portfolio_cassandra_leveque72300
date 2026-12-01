@@ -383,12 +383,58 @@ const absolu = (chemin: string) => (Astro.site ? new URL(chemin, Astro.site).hre
   }
 
   @media (max-width: 26rem) {
+    .entete {
+      gap: 0.75rem;
+      padding-inline: calc(var(--gouttiere) + 0.5rem);
+    }
+
     .menu-libelle {
       display: none;
     }
 
     .outils-entete {
       padding-left: 0.6rem;
+    }
+
+    .pied {
+      gap: 0.75rem;
+      letter-spacing: 0.16em;
+    }
+  }
+
+  /* Écrans ultra-étroits (téléphones pliants fermés, ~280 px) */
+  @media (max-width: 19rem) {
+    .entete {
+      gap: 0.5rem;
+      padding-inline: var(--gouttiere);
+    }
+
+    .signature {
+      font-size: 1.2rem;
+    }
+
+    .outils-entete {
+      gap: 0.5rem;
+      padding-left: 0.5rem;
+    }
+  }
+
+  /* Téléphones à l'horizontale : en-tête moins haut, menu déroulant défilable s'il dépasse */
+  @media (max-height: 32rem) and (orientation: landscape) {
+    .entete {
+      padding-block: 0.4rem;
+    }
+  }
+
+  @media (max-width: 68rem) and (max-height: 32rem) and (orientation: landscape) {
+    nav {
+      max-height: calc(100vh - 4.5rem);
+      max-height: calc(100dvh - 4.5rem);
+      overflow-y: auto;
+    }
+
+    nav a {
+      padding-block: 0.7rem;
     }
   }
 

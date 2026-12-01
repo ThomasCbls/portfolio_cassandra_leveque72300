@@ -213,7 +213,23 @@ const onglets = [
 
     .onglet {
       flex: 1;
+      min-width: 0;
       padding-inline: 0.5rem;
+    }
+  }
+
+  /* Petits téléphones : « Cartographie » doit tenir dans sa moitié de pilule */
+  @media (max-width: 26rem) {
+    .onglets {
+      gap: 0.25rem;
+    }
+
+    .onglet {
+      padding-inline: 0.3rem;
+    }
+
+    .onglet-nom {
+      letter-spacing: 0.12em;
     }
   }
 </style>
