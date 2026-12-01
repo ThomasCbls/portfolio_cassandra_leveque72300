@@ -839,7 +839,7 @@ if (vue === 'parcours' && parcours.length > 0) {
   }
 
   /* Écrans peu hauts : frise resserrée pour tenir dans la fenêtre */
-  @media (max-height: 62rem) and (min-width: 40rem) {
+  @media (max-height: 62rem) and (min-width: 40rem), (min-width: 56rem) and (orientation: landscape) {
     .entete .titre-section {
       font-size: clamp(2.5rem, 7vh, 3.5rem);
     }
@@ -858,6 +858,40 @@ if (vue === 'parcours' && parcours.length > 0) {
 
     .barre {
       margin-top: 0.5rem;
+    }
+  }
+
+  /* Portables peu hauts : dates et lieu sur la même ligne que l'intitulé (une ligne de moins par étape) */
+  @media (min-width: 56rem) and (orientation: landscape) and (max-height: 57.5rem) {
+    .etiquette {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.1rem 1rem;
+    }
+
+    .a-droite .etiquette {
+      justify-content: flex-end;
+    }
+
+    .meta {
+      margin-top: 0;
+    }
+
+    .lignes {
+      padding-bottom: 2.5rem;
+    }
+
+    .vue[data-vue='parcours'] .lignes {
+      padding-bottom: 1rem;
+    }
+
+    .ligne {
+      padding: 0.2rem 0;
+    }
+
+    .barre {
+      margin-top: 0.4rem;
     }
   }
 

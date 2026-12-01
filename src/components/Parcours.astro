@@ -200,7 +200,7 @@ const onglets = [
   }
 
   /* Écrans peu hauts : titre resserré pour que la frise et la carte tiennent dans la fenêtre */
-  @media (max-height: 62rem) and (min-width: 40rem) {
+  @media (max-height: 62rem) and (min-width: 40rem), (min-width: 56rem) and (orientation: landscape) {
     .parcours-entete .titre-section {
       font-size: clamp(2.5rem, 7vh, 3.5rem);
     }

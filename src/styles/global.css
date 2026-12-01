@@ -135,11 +135,19 @@ html {
   }
 }
 
-/* Très grands écrans (au-delà de 1920 px) : toute la mise en page grandit avec la fenêtre
-   (18 px à 1920 px, 24 px à 2560 px…) au lieu de rester un timbre-poste au milieu */
-@media (min-width: 120.01rem) {
+/* Ordinateurs et tablettes à l'horizontale : chaque écran doit tenir en entier dans la fenêtre.
+   Toute la mise en page (en rem) suit la hauteur : 18 px dès ~1030 px de haut, jusqu'à 15 px au plus bas. */
+@media (min-width: 56rem) and (orientation: landscape) {
   html {
-    font-size: max(112.5%, 0.9375vw);
+    font-size: clamp(15px, 1.75vh, 18px);
+  }
+}
+
+/* Très grands écrans (au-delà de 1920 px) : la mise en page grandit avec la fenêtre
+   (24 px en 2560 × 1440) au lieu de rester un timbre-poste au milieu, sans dépasser la hauteur */
+@media (min-width: 120.01rem) and (orientation: landscape) {
+  html {
+    font-size: clamp(15px, min(0.9375vw, 1.75vh), 48px);
   }
 }
 
@@ -330,6 +338,27 @@ a:hover {
 
   .ecran {
     padding-bottom: clamp(2.5rem, 6vh, 4rem);
+  }
+}
+
+/* Portables peu hauts (≤ 920 px de haut) : marges resserrées, chaque section compacte aussi
+   sa propre mise en page (frise, compétences, travaux) pour tenir dans la fenêtre */
+@media (min-width: 56rem) and (orientation: landscape) and (max-height: 57.5rem) {
+  .ecran {
+    padding-top: 5.25rem;
+    padding-bottom: 2.75rem;
+  }
+}
+
+/* Fenêtres très peu hautes (≤ 672 px : petits portables, barre de favoris…) : un cran de plus */
+@media (min-width: 56rem) and (orientation: landscape) and (max-height: 42rem) {
+  html {
+    font-size: 14px;
+  }
+
+  .ecran {
+    padding-top: 4.75rem;
+    padding-bottom: 2.5rem;
   }
 }
 

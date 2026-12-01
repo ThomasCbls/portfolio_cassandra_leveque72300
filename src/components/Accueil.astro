@@ -322,7 +322,7 @@ const travailDe = (id?: string) => (id ? travaux.find((tr) => tr.id === id) : un
       <p class="surtitre"><span class="chapitre">{tx.chapitre} {numero('contact')}</span> {tx.contact.surtitre}</p>
       <h2 id="titre-contact" class="titre-section">{tx.contact.titre}</h2>
 
-      <div class="lettre">
+      <div class="lettre" data-fond-clair>
         <p class="lettre-date">
           {tx.contact.date(profil.ville)}<time
             class="date-du-jour"
@@ -2403,6 +2403,44 @@ const travailDe = (id?: string) => (id ? travaux.find((tr) => tr.id === id) : un
     .medaillon-zone {
       order: 0;
       width: min(30vw, 10rem);
+    }
+  }
+
+  /* Portables peu hauts : cartes de compétences à l'horizontale (pictogramme à gauche),
+     quatre par rangée sur un écran large, pour que le chapitre tienne dans la fenêtre */
+  @media (min-width: 56rem) and (orientation: landscape) and (max-height: 57.5rem) {
+    .competence {
+      flex-basis: 15rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 0 1rem;
+      text-align: left;
+      padding: 0.9rem 1rem;
+    }
+
+    .niche {
+      grid-row: span 2;
+      width: 3.25rem;
+      height: 4rem;
+    }
+
+    .niche :global(.icone) {
+      width: 1.7rem;
+      height: 1.7rem;
+    }
+
+    .competence-nom {
+      margin-top: 0;
+      align-self: end;
+      font-size: 1.15rem;
+    }
+
+    .competence-detail {
+      align-self: start;
+      margin-top: 0.2rem;
+      font-size: 0.85rem;
+      line-height: 1.4;
     }
   }
 

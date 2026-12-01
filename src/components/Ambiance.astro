@@ -268,6 +268,13 @@
       curseur.classList.toggle('survol', surLien);
       curseur.classList.toggle('mot', !!mot && !surLien);
       texte.textContent = mot && !surLien ? mot : '';
+
+      // Le curseur change d'encre selon la surface survolée, pour rester visible :
+      // brun et rouge cachet sur le papier clair ([data-fond-clair] : carte, lettre, étiquettes),
+      // doré sur les objets sombres (.objet-sombre, utile en thème clair). La surface la plus proche l'emporte.
+      const fond = (e.target as Element).closest?.('[data-fond-clair], .objet-sombre');
+      curseur.classList.toggle('sur-clair', !!fond?.matches('[data-fond-clair]'));
+      curseur.classList.toggle('sur-sombre', !!fond?.classList.contains('objet-sombre'));
     });
 
     window.addEventListener('pointerdown', () => curseur.classList.add('appui'));
@@ -362,9 +369,54 @@
     visibility: hidden;
   }
 
+  /* (`cursor: revert` ne suffit pas : Chrome garde `none` et il ne reste alors aucun curseur) */
   :global(html.curseur-actif dialog[open]),
-  :global(html.curseur-actif dialog[open] *) {
-    cursor: revert !important;
+  :global(html.curseur-actif dialog[open] *),
+  :global(html.curseur-actif dialog[open]::backdrop) {
+    cursor: auto !important;
+  }
+
+  :global(html.curseur-actif dialog[open] :is(a, button, label, summary)),
+  :global(html.curseur-actif dialog[open] :is(a, button, label, summary) *) {
+    cursor: pointer !important;
+  }
+
+  /* Couleurs du curseur : dorure claire sur fond sombre (par défaut, et sur les objets sombres) */
+  .curseur,
+  .curseur.sur-sombre {
+    --c-point: #ecd9a8;
+    --c-halo: rgba(236, 217, 168, 0.6);
+    --c-anneau: rgba(236, 217, 168, 0.55);
+    --c-survol: #c9a96e;
+    --c-voile: rgba(236, 217, 168, 0.08);
+    --c-fond-mot: rgba(13, 11, 8, 0.18);
+    --c-texte: #ecd9a8;
+    --c-ombre-texte: rgba(13, 11, 8, 0.9);
+  }
+
+  /* Thème clair : dorure assombrie sur le vélin */
+  :global(html[data-theme='clair']) .curseur:not(.sur-sombre) {
+    --c-point: #6b4c1c;
+    --c-halo: rgba(107, 76, 28, 0.35);
+    --c-anneau: rgba(107, 76, 28, 0.55);
+    --c-survol: #8a6a2f;
+    --c-voile: rgba(107, 76, 28, 0.08);
+    --c-fond-mot: rgba(251, 246, 232, 0.55);
+    --c-texte: #3b2a12;
+    --c-ombre-texte: rgba(251, 246, 232, 0.9);
+  }
+
+  /* Sur le papier clair (carte, lettre, étiquettes) : encre brune et point rouge cachet */
+  .curseur.sur-clair,
+  :global(html[data-theme='clair']) .curseur.sur-clair {
+    --c-point: #8f2219;
+    --c-halo: rgba(143, 34, 25, 0.35);
+    --c-anneau: rgba(59, 42, 18, 0.6);
+    --c-survol: #8f2219;
+    --c-voile: rgba(143, 34, 25, 0.08);
+    --c-fond-mot: rgba(251, 246, 232, 0.55);
+    --c-texte: #3b2a12;
+    --c-ombre-texte: rgba(251, 246, 232, 0.9);
   }
 
   :global(html.curseur-actif) .curseur {
@@ -401,9 +453,12 @@
     height: 6px;
     margin: -3px 0 0 -3px;
     border-radius: 50%;
-    background: var(--or-clair);
-    box-shadow: 0 0 10px rgba(236, 217, 168, 0.6);
-    transition: transform 250ms ease;
+    background: var(--c-point);
+    box-shadow: 0 0 10px var(--c-halo);
+    transition:
+      transform 250ms ease,
+      background-color 300ms ease,
+      box-shadow 300ms ease;
   }
 
   .curseur-anneau::before {
@@ -413,7 +468,7 @@
     height: 2.25rem;
     margin: -1.125rem 0 0 -1.125rem;
     border-radius: 50%;
-    border: 1px solid rgba(236, 217, 168, 0.55);
+    border: 1px solid var(--c-anneau);
     transition:
       transform 350ms cubic-bezier(0.2, 0.7, 0.2, 1),
       background-color 300ms ease,
@@ -430,8 +485,8 @@
     letter-spacing: 0.2em;
     text-transform: uppercase;
     white-space: nowrap;
-    color: var(--or-clair);
-    text-shadow: 0 0 6px rgba(13, 11, 8, 0.9);
+    color: var(--c-texte);
+    text-shadow: 0 0 6px var(--c-ombre-texte);
     opacity: 0;
     transition: opacity 250ms ease;
   }
@@ -439,8 +494,8 @@
   /* Survol d'un lien : l'anneau s'ouvre et se teinte */
   .curseur.survol .curseur-anneau::before {
     transform: scale(1.7);
-    background: rgba(236, 217, 168, 0.08);
-    border-color: var(--or);
+    background: var(--c-voile);
+    border-color: var(--c-survol);
   }
 
   .curseur.survol .curseur-point::before {
@@ -450,8 +505,8 @@
   /* Mot dans l'anneau (ex. « Glisser » sur le carrousel) */
   .curseur.mot .curseur-anneau::before {
     transform: scale(1.9);
-    background: rgba(13, 11, 8, 0.18);
-    border-color: var(--or-clair);
+    background: var(--c-fond-mot);
+    border-color: var(--c-point);
   }
 
   .curseur.mot .curseur-texte {

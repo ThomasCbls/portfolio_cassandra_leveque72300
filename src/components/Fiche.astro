@@ -37,7 +37,7 @@ const consultation = new Date().toLocaleDateString(t(lang).locale, { day: 'numer
       <a class="retour" href={lien(lang, '/#travaux')}><span aria-hidden="true">←</span> {tx.retour}</a>
 
       <!-- Étiquette de la boîte d'archives -->
-      <p class="etiquette-carton">
+      <p class="etiquette-carton" data-fond-clair>
         <span class="oeillet" aria-hidden="true"></span>
         <span class="carton-fonds">{tx.archives} · {tx.fonds} {initiales}</span>
         <span class="carton-numero">{tx.carton} {numero}</span>
@@ -149,7 +149,7 @@ const consultation = new Date().toLocaleDateString(t(lang).locale, { day: 'numer
             <div class="annotations">
               <p class="visuellement-cache">{tx.annotations}</p>
               {d.annotations.map((a, i) => (
-                <p class="annotation" style={`--i: ${i}`}>
+                <p class="annotation" data-fond-clair style={`--i: ${i}`}>
                   {a}
                 </p>
               ))}

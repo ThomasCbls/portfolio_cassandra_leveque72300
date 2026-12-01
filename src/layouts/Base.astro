@@ -419,6 +419,13 @@ const absolu = (chemin: string) => (Astro.site ? new URL(chemin, Astro.site).hre
     }
   }
 
+  /* Portables peu hauts : en-tête moins haut, pour laisser la place aux sections */
+  @media (min-width: 56rem) and (orientation: landscape) and (max-height: 57.5rem) {
+    .entete {
+      padding-block: 0.9rem;
+    }
+  }
+
   /* Téléphones à l'horizontale : en-tête moins haut, menu déroulant défilable s'il dépasse */
   @media (max-height: 32rem) and (orientation: landscape) {
     .entete {
