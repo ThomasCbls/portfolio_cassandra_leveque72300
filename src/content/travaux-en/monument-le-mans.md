@@ -3,7 +3,7 @@ titre: Interpreting a working-class monument
 sousTitre: A cultural mediation scheme for a contemporary monument in Le Mans
 nature: Student project, Bachelor’s in History, Heritage track
 resume: "Designing and then implementing a cultural mediation scheme for a contemporary monument linked to working-class history in Le Mans: making everyday heritage visible."
-credit: "Thomas Allom, The Grand Gallery of the Louvre, engraving, 19th century. Public domain (Wikimedia Commons)."
+credit: "Le Mans, the “Nouvelles Galeries” department store, old postcard."
 annotations:
   - "Everyday heritage"
 ---

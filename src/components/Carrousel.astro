@@ -855,6 +855,19 @@ const ordinal = (n: number) => {
     }
   }
 
+  /* Portables peu hauts : médaillon plus petit */
+  @media (min-width: 56rem) and (orientation: landscape) and (max-height: 57.5rem) {
+    .diapo-medaillon {
+      width: min(100%, 21rem, 34vh);
+    }
+  }
+
+  @media (min-width: 56rem) and (orientation: landscape) and (max-height: 42rem) {
+    .diapo-medaillon {
+      width: min(100%, 21rem, 30vh);
+    }
+  }
+
   /* Tablettes : le médaillon reste à côté du texte, en plus petit */
   @media (max-width: 56rem) {
     .diapo {

@@ -37,7 +37,7 @@ const consultation = new Date().toLocaleDateString(t(lang).locale, { day: 'numer
       <a class="retour" href={lien(lang, '/#travaux')}><span aria-hidden="true">←</span> {tx.retour}</a>
 
       <!-- Étiquette de la boîte d'archives -->
-      <p class="etiquette-carton">
+      <p class="etiquette-carton" data-fond-clair>
         <span class="oeillet" aria-hidden="true"></span>
         <span class="carton-fonds">{tx.archives} · {tx.fonds} {initiales}</span>
         <span class="carton-numero">{tx.carton} {numero}</span>
@@ -149,7 +149,7 @@ const consultation = new Date().toLocaleDateString(t(lang).locale, { day: 'numer
             <div class="annotations">
               <p class="visuellement-cache">{tx.annotations}</p>
               {d.annotations.map((a, i) => (
-                <p class="annotation" style={`--i: ${i}`}>
+                <p class="annotation" data-fond-clair style={`--i: ${i}`}>
                   {a}
                 </p>
               ))}
@@ -200,7 +200,9 @@ const consultation = new Date().toLocaleDateString(t(lang).locale, { day: 'numer
       copie.querySelectorAll('[data-footnote-backref]').forEach((r) => r.remove());
       bulle.innerHTML = copie.innerHTML;
       const r = appel.getBoundingClientRect();
-      const largeur = Math.min(352, window.innerWidth * 0.86);
+      // Largeur réelle de la bulle (elle dépend de la taille du texte et de l'écran)
+      bulle.style.left = '0px';
+      const largeur = bulle.offsetWidth;
       const gauche = Math.min(Math.max(12, r.left + window.scrollX - largeur / 2), window.scrollX + window.innerWidth - largeur - 12);
       bulle.style.left = `${gauche}px`;
       bulle.style.top = `${r.bottom + window.scrollY + 10}px`;

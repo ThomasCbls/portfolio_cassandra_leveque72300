@@ -200,7 +200,7 @@ const onglets = [
   }
 
   /* Écrans peu hauts : titre resserré pour que la frise et la carte tiennent dans la fenêtre */
-  @media (max-height: 62rem) and (min-width: 40rem) {
+  @media (max-height: 62rem) and (min-width: 40rem), (min-width: 56rem) and (orientation: landscape) {
     .parcours-entete .titre-section {
       font-size: clamp(2.5rem, 7vh, 3.5rem);
     }
@@ -213,7 +213,23 @@ const onglets = [
 
     .onglet {
       flex: 1;
+      min-width: 0;
       padding-inline: 0.5rem;
+    }
+  }
+
+  /* Petits téléphones : « Cartographie » doit tenir dans sa moitié de pilule */
+  @media (max-width: 26rem) {
+    .onglets {
+      gap: 0.25rem;
+    }
+
+    .onglet {
+      padding-inline: 0.3rem;
+    }
+
+    .onglet-nom {
+      letter-spacing: 0.12em;
     }
   }
 </style>

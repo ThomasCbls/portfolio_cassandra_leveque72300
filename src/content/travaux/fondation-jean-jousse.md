@@ -5,6 +5,8 @@ nature: Stage, archéologie et recherche
 annee: 2025
 ordre: 4
 resume: "Rédaction et valorisation de la communication scientifique, initiation à l'archéologie et à la paléontologie, médiation culturelle et animation d'ateliers pour le public."
+gravure: /gravures/jean-jousse.jpg
+credit: "Photographie : Fondation Jean Jousse."
 commune: La Ferté-Bernard
 annotations:
   - "Journées du patrimoine"

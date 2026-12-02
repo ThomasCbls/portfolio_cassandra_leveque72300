@@ -5,8 +5,8 @@ nature: Projet étudiant, licence Histoire parcours Patrimoine
 annee: 2023–2026
 ordre: 2
 resume: "Réflexion puis mise en œuvre d'un dispositif de médiation culturelle appliqué à un monument contemporain de classe populaire, au Mans : rendre visible un patrimoine du quotidien."
-gravure: /gravures/mediation.jpg
-credit: "Thomas Allom, La Grande Galerie du Louvre, gravure, XIXᵉ siècle. Domaine public (Wikimedia Commons)."
+gravure: /gravures/nouvelles-galeries-le-mans.jpg
+credit: "Le Mans, les « Nouvelles Galeries », carte postale ancienne."
 commune: Le Mans
 annotations:
   - "Un patrimoine du quotidien"

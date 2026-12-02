@@ -3,6 +3,7 @@ titre: Internship at the Jean Jousse Foundation
 sousTitre: Archaeology, palaeontology and science outreach
 nature: Internship, archaeology and research
 resume: "Writing and promoting science communication, introduction to archaeology and palaeontology, cultural outreach and public workshops."
+credit: "Photograph: Fondation Jean Jousse."
 annotations:
   - "European Heritage Days"
   - "Science Festival"
