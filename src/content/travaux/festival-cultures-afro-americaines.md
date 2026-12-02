@@ -5,8 +5,7 @@ nature: Projet étudiant, licence Histoire parcours Patrimoine
 annee: 2023–2026
 ordre: 3
 resume: "Conception des supports de communication d'un événement culturel, le Festival des cultures afro-américaines, et production d'infographies."
-gravure: /gravures/communication.jpg
-credit: "Abraham Bosse, L'Imprimerie en taille-douce, eau-forte, 1642. Domaine public (Wikimedia Commons)."
+gravure: /gravures/festival-afro.jpg
 ---
 
 ## Le projet
